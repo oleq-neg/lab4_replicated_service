@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dictionary-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dictionary-server
+  template:
+    metadata:
+      labels:
+        app: dictionary-server
+    spec:
+      containers:
+        - name: server
+          image: my-dictionary:v1
+          imagePullPolicy: Never    # ← важно! брать локальный образ
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
